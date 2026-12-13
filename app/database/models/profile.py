@@ -1,12 +1,13 @@
 from uuid import UUID
 
+from fastapi_template.database.models.user import UserORM
 from sqlalchemy import ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column
 
-from app.database.models import BaseORM
+from app.utils.enums import Role
 
 
-class ProfileORM(BaseORM):
+class ProfileORM(UserORM):
     __abstract__ = True
 
     uuid: Mapped[UUID] = mapped_column(ForeignKey("users.uuid"), primary_key=True)
@@ -20,23 +21,39 @@ class StudentORM(ProfileORM):
     program_uuid: Mapped[UUID] = mapped_column(ForeignKey("programs.uuid"))
     advisor_uuid: Mapped[UUID] = mapped_column(ForeignKey("instructors.uuid"))
 
+    __mapper_args__ = {
+        "polymorphic_identity": Role.student.value
+    }
+
 
 class InstructorORM(ProfileORM):
     title: Mapped[str] = mapped_column()
     department_uuid: Mapped[UUID] = mapped_column(ForeignKey("departments.uuid"))
 
+    __mapper_args__ = {
+        "polymorphic_identity": Role.instructor.value
+    }
+
 
 class AdminORM(ProfileORM):
-    pass
+    __mapper_args__ = {
+        "polymorphic_identity": Role.admin.value
+    }
 
 
 class RegistrarORM(ProfileORM):
-    pass
+    __mapper_args__ = {
+        "polymorphic_identity": Role.registrar.value
+    }
 
 
 class FinanceManagerORM(ProfileORM):
-    pass
+    __mapper_args__ = {
+        "polymorphic_identity": Role.finance_manager.value
+    }
 
 
 class FacilityManagerORM(ProfileORM):
-    pass
+    __mapper_args__ = {
+        "polymorphic_identity": Role.facility_manager.value
+    }

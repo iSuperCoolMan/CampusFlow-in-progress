@@ -1,16 +1,16 @@
 import asyncio
 import json
 
+from fastapi_template.settings import DBSettings
 from pydantic_core import to_jsonable_python
 from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
 
 from app.database.models.base import BaseORM
-from app.api.auth.core.settings import db
 
 
 engine = create_async_engine(
-    db.DIRECTORY,
-    echo=True,
+    DBSettings.get_instance().URL,
+    echo=False,
     json_serializer=lambda obj: json.dumps(obj, default=to_jsonable_python)
 )
 

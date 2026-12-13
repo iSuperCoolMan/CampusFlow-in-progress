@@ -52,7 +52,7 @@ class TokenRole(StrEnum):
     email = auto()
 
 
-class RoleStr(StrEnum):
+class Role(StrEnum):
     student = auto()
     instructor = auto()
     admin = auto()

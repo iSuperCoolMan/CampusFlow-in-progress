@@ -1,8 +1,9 @@
+from fastapi_template.database.crud.base import BaseCRUD
+
 from app.database.models.core import UniversityORM, CampusORM, DepartmentORM, ProgramORM
-from app.database.crud.base import BaseCRUD
 
 
-universityCRUD = BaseCRUD(UniversityORM)
-campusCRUD = BaseCRUD(CampusORM)
-departmentCRUD = BaseCRUD(DepartmentORM)
-programCRUD = BaseCRUD(ProgramORM)
+university_crud = BaseCRUD(UniversityORM)
+campus_crud = BaseCRUD(CampusORM)
+department_crud = BaseCRUD(DepartmentORM)
+program_crud = BaseCRUD(ProgramORM)
